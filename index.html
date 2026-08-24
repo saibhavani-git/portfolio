@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sai Bhavani — hello</title>
+    <meta
+      name="description"
+      content="A little corner of the internet about Kokanti Sai Bhavani — software engineer, builder, and mentor."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@360;430;520&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="orb" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"></div>
+
+    <nav class="nav">
+      <a href="#hello">Hello</a>
+      <a href="#story">About</a>
+      <a href="#places">Places</a>
+      <a href="#made">Made</a>
+      <a href="#sayhi">Say hi</a>
+    </nav>
+
+    <main>
+      <section class="hero" id="hello">
+        <p class="eyebrow rise" style="--d: 0.05s">Hey, I'm</p>
+        <h1>
+          <span class="line rise" style="--d: 0.18s">Sai Bhavani</span>
+        </h1>
+        <p class="hero-copy rise" style="--d: 0.34s">
+          I build things that people can actually use — backends that stay
+          reliable, features that feel obvious, and a little AI when it
+          genuinely helps.
+        </p>
+        <div class="hero-links rise" style="--d: 0.5s">
+          <a class="pill" href="#story">Get to know me</a>
+          <a class="ghost" href="mailto:saibhavanikokanti12@gmail.com">Write to me</a>
+        </div>
+        <a class="scroll" href="#story" aria-label="Scroll to about">
+          <span></span>
+        </a>
+      </section>
+
+      <section class="chapter" id="story">
+        <p class="mark reveal">01</p>
+        <h2 class="reveal">A bit about me</h2>
+        <div class="story reveal">
+          <p>
+            I'm Kokanti Sai Bhavani — a software engineer who enjoys the quiet
+            satisfaction of a clean API and the louder joy of shipping something
+            someone actually opens the next day.
+          </p>
+          <p>
+            Lately I've been living at the intersection of product and AI. This
+            summer at <em>Microsoft</em> I built an evaluation platform for AI
+            agents. Before that, a year at <em>Ontune AI</em> putting voice
+            agents in front of real estate customers — a million calls a month.
+            And earlier at <em>Exam Trakker</em>, I built the assignments
+            experience that pulled students back in.
+          </p>
+          <p>
+            Outside internships I mentor, hack overnight, and make tools I'd
+            want to use myself. If I'm not in a codebase, I'm probably helping
+            someone else get unstuck in one.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter" id="places">
+        <p class="mark reveal">02</p>
+        <h2 class="reveal">Places I've been building</h2>
+        <p class="hint reveal">Tap a card to read more.</p>
+
+        <div class="cards">
+          <button class="card reveal" type="button" data-card>
+            <div class="card-top">
+              <span class="when">May 2026 – Jul 2026 · Noida</span>
+              <h3>Microsoft</h3>
+              <p class="tagline">I built a way to test AI agents.</p>
+            </div>
+            <div class="card-more">
+              <div class="card-body">
+                <p>
+                  My job was to build a platform that checks how well AI agents
+                  work. Teams could see if an agent was good enough to use.
+                </p>
+              </div>
+            </div>
+            <span class="open-hint">Read more</span>
+          </button>
+
+          <button class="card reveal" type="button" data-card>
+            <div class="card-top">
+              <span class="when">Apr 2025 – Apr 2026 · Bangalore</span>
+              <h3>Ontune AI</h3>
+              <p class="tagline">I helped voice AI handle a million calls a month.</p>
+            </div>
+            <div class="card-more">
+              <div class="card-body">
+                <p>
+                  I worked with companies like Brigade and Puravankara. We used
+                  voice AI to talk to buyers and help them — over a million
+                  calls each month.
+                </p>
+                <p>
+                  The agents remembered people across calls, WhatsApp, and
+                  texts. I also checked if calls were good, so more leads turned
+                  into customers and less work was done by hand.
+                </p>
+              </div>
+            </div>
+            <span class="open-hint">Read more</span>
+          </button>
+
+          <button class="card reveal" type="button" data-card>
+            <div class="card-top">
+              <span class="when">May 2024 – Jul 2024 · Remote</span>
+              <h3>Exam Trakker</h3>
+              <p class="tagline">I built assignments. Students came back.</p>
+            </div>
+            <div class="card-more">
+              <div class="card-body">
+                <p>
+                  I added assignments so students had a reason to return.
+                  Engagement went up by 50%.
+                </p>
+                <p>
+                  I also made support faster — tickets were solved 90% quicker —
+                  and I made logins safer.
+                </p>
+              </div>
+            </div>
+            <span class="open-hint">Read more</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="chapter" id="made">
+        <p class="mark reveal">03</p>
+        <h2 class="reveal">Things I made</h2>
+        <p class="hint reveal">Hover or tap. These are the ones I'm proud of.</p>
+
+        <div class="made-grid">
+          <article class="made reveal" tabindex="0">
+            <p class="stack">A place people can find — and talk about</p>
+            <h3>YelpCamps</h3>
+            <p>
+              Campgrounds you can discover, remember, and recommend. I wanted
+              travelers to leave a place better than they found it — with a
+              review, a rating, and a spot on the map for the next person.
+            </p>
+          </article>
+
+          <article class="made reveal" tabindex="0">
+            <p class="stack">Practice that meets you where you are</p>
+            <h3>AlgoZen</h3>
+            <p>
+              A quieter way to get better at problem-solving. Hints show up
+              when you're stuck, you can try your solution right there, and
+              the space remembers your progress so practice doesn't start from
+              zero every time.
+            </p>
+          </article>
+        </div>
+
+        <div class="chips-wrap reveal">
+          <p class="chips-label">What I reach for</p>
+          <ul class="chips">
+            <li>C / C++</li>
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>Java</li>
+            <li>C#</li>
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>MongoDB</li>
+            <li>MySQL</li>
+            <li>Git</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="chapter notes" id="notes">
+        <p class="mark reveal">04</p>
+        <h2 class="reveal">A few other things</h2>
+        <div class="note-row">
+          <article class="note reveal">
+            <h3>I like leading rooms</h3>
+            <p>
+              I captained a five-person team through a 24-hour hackathon. We
+              built an AI shopping assistant and won.
+            </p>
+          </article>
+          <article class="note reveal">
+            <h3>I like passing it on</h3>
+            <p>
+              During GirlScript Summer of Code 2024 I mentored contributors —
+              the kind of help I once needed myself.
+            </p>
+          </article>
+          <article class="note reveal">
+            <h3>I keep learning</h3>
+            <p>
+              Full-stack certified with Masters Coding, DSA with Smart
+              Interviews, and second runner-up at Hack Attack, GNITS.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="chapter bye" id="sayhi">
+        <p class="mark reveal">05</p>
+        <h2 class="reveal">If you want to say hi</h2>
+        <p class="bye-copy reveal">
+          I'm always up for a good problem, a kind message, or a collaboration
+          that feels a little ambitious.
+        </p>
+        <div class="contact-row reveal">
+          <a href="mailto:saibhavanikokanti12@gmail.com">Email</a>
+          <a href="tel:+917989097021">Call</a>
+          <a href="https://www.linkedin.com/in/sai-bhavani-6a0a95287/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/saibhavani-git" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="sign reveal">— Sai Bhavani</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
