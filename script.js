@@ -1,57 +1,62 @@
-const cursor = document.querySelector(".cursor");
-const orb = document.querySelector(".orb");
-const progress = document.querySelector(".progress");
+const root = document.documentElement;
+const themeButtons = [...document.querySelectorAll("[data-theme-set]")];
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const header = document.querySelector("[data-header]");
 const navLinks = [...document.querySelectorAll(".nav a")];
-const sections = [...document.querySelectorAll("section[id]")];
+const sections = ["stories", "made", "hello"]
+  .map((id) => document.getElementById(id))
+  .filter(Boolean);
 
-document.querySelectorAll("a, button, .made, .chips li").forEach((el) => {
-  el.addEventListener("mouseenter", () => cursor.classList.add("hot"));
-  el.addEventListener("mouseleave", () => cursor.classList.remove("hot"));
+const themeColors = {
+  night: "#0c0b09",
+  paper: "#f3eee6",
+  volt: "#070807",
+};
+
+function applyTheme(theme) {
+  const next = themeColors[theme] ? theme : "night";
+  root.dataset.theme = next;
+  try {
+    localStorage.setItem("theme", next);
+  } catch (err) {
+    /* storage can be blocked */
+  }
+  themeColor?.setAttribute("content", themeColors[next]);
+  themeButtons.forEach((button) => {
+    button.setAttribute("aria-checked", String(button.dataset.themeSet === next));
+  });
+}
+
+themeButtons.forEach((button) => {
+  button.addEventListener("click", () => applyTheme(button.dataset.themeSet));
 });
 
-window.addEventListener("pointermove", (event) => {
-  cursor.style.left = `${event.clientX}px`;
-  cursor.style.top = `${event.clientY}px`;
-  orb.style.left = `${event.clientX}px`;
-  orb.style.top = `${event.clientY}px`;
-});
+applyTheme(root.dataset.theme);
 
-const io = new IntersectionObserver(
+const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) entry.target.classList.add("in");
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("in");
+      revealObserver.unobserve(entry.target);
     });
   },
   { threshold: 0.18 }
 );
 
-document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-
-document.querySelectorAll("[data-card]").forEach((card) => {
-  card.addEventListener("click", () => {
-    const open = card.classList.contains("open");
-    document.querySelectorAll("[data-card]").forEach((other) => {
-      other.classList.remove("open");
-      other.querySelector(".open-hint").textContent = "Read more";
-    });
-    if (!open) {
-      card.classList.add("open");
-      card.querySelector(".open-hint").textContent = "Show less";
-    }
-  });
-});
+document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
 function onScroll() {
-  const scrolled = window.scrollY;
-  const height = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.width = `${height ? (scrolled / height) * 100 : 0}%`;
-
-  let current = sections[0]?.id;
+  header.classList.toggle("scrolled", window.scrollY > 8);
+  const mark = window.scrollY + 140;
+  let current = "";
   sections.forEach((section) => {
-    if (scrolled >= section.offsetTop - 180) current = section.id;
+    if (mark >= section.offsetTop) current = section.id;
   });
   navLinks.forEach((link) => {
-    link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
+    const on = link.getAttribute("href") === `#${current}`;
+    if (on) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
   });
 }
 
