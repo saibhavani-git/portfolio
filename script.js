@@ -1,36 +1,57 @@
-const header = document.querySelector("[data-header]");
+const cursor = document.querySelector(".cursor");
+const orb = document.querySelector(".orb");
+const progress = document.querySelector(".progress");
 const navLinks = [...document.querySelectorAll(".nav a")];
-const sections = ["work", "projects", "about", "contact"]
-  .map((id) => document.getElementById(id))
-  .filter(Boolean);
+const sections = [...document.querySelectorAll("section[id]")];
 
-const revealObserver = new IntersectionObserver(
+document.querySelectorAll("a, button, .made, .chips li").forEach((el) => {
+  el.addEventListener("mouseenter", () => cursor.classList.add("hot"));
+  el.addEventListener("mouseleave", () => cursor.classList.remove("hot"));
+});
+
+window.addEventListener("pointermove", (event) => {
+  cursor.style.left = `${event.clientX}px`;
+  cursor.style.top = `${event.clientY}px`;
+  orb.style.left = `${event.clientX}px`;
+  orb.style.top = `${event.clientY}px`;
+});
+
+const io = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        revealObserver.unobserve(entry.target);
-      }
+      if (entry.isIntersecting) entry.target.classList.add("in");
     });
   },
-  { threshold: 0.16 }
+  { threshold: 0.18 }
 );
 
-document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+document.querySelectorAll("[data-card]").forEach((card) => {
+  card.addEventListener("click", () => {
+    const open = card.classList.contains("open");
+    document.querySelectorAll("[data-card]").forEach((other) => {
+      other.classList.remove("open");
+      other.querySelector(".open-hint").textContent = "Read more";
+    });
+    if (!open) {
+      card.classList.add("open");
+      card.querySelector(".open-hint").textContent = "Show less";
+    }
+  });
+});
 
 function onScroll() {
-  header.classList.toggle("scrolled", window.scrollY > 8);
+  const scrolled = window.scrollY;
+  const height = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = `${height ? (scrolled / height) * 100 : 0}%`;
 
-  const mark = window.scrollY + 120;
-  let current = "";
+  let current = sections[0]?.id;
   sections.forEach((section) => {
-    if (mark >= section.offsetTop) current = section.id;
+    if (scrolled >= section.offsetTop - 180) current = section.id;
   });
-
   navLinks.forEach((link) => {
-    const on = link.getAttribute("href") === `#${current}`;
-    if (on) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
+    link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
   });
 }
 
